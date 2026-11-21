@@ -1,9 +1,9 @@
-# hpTop — Apps index / アプリ一覧トップ
+# hideto0926.github.io — Apps index / アプリ一覧トップ
 
 Bilingual (EN / 日本語) landing page that introduces all of hideto's apps and
 links to each app's own GitHub Pages site.
 
-Live (after deploy): https://hideto0926.github.io/hpTop/
+Live (after deploy): https://hideto0926.github.io/
 
 ## Files
 - `index.html` — the index page (inline CSS/JS, no build step)
@@ -15,6 +15,8 @@ Listed in card order.
 
 | App | Page (GitHub Pages) | App Store |
 |-----|---------------------|-----------|
+| GPS高度補正 / GPS Altitude Fix | https://hideto0926.github.io/gpsAltitude/ | — (coming soon) |
+| 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | — (coming soon) |
 | Darkroom Lab  | https://hideto0926.github.io/genzo/          | — (coming soon) |
 | KOZU 構図カメラ | https://hideto0926.github.io/compose/ | — (coming soon) |
 | 夜話 / Night Tales | https://hideto0926.github.io/kaidan/ | — (coming soon) |
@@ -47,21 +49,21 @@ Listed in card order.
 Source pages live in each app's own repo.
 
 ## Deploy (GitHub Pages)
-1. Push the contents of this folder to the **root** of the `hpTop` repo
-   (https://github.com/hideto0926/hpTop), default branch.
+1. Push the contents of this folder to the **root** of the `hideto0926.github.io` repo
+   (https://github.com/hideto0926/hideto0926.github.io), branch `main`.
+   (The old `hpTop` repo is no longer used.)
 2. Repo → Settings → Pages → Source: *Deploy from a branch* → branch = default, folder = `/ (root)`.
-3. Wait ~1 min, then open https://hideto0926.github.io/hpTop/.
+3. Wait ~1 min, then open https://hideto0926.github.io/.
 
 ## Notes
-- Adding a new app: copy a `<article class="card">` block in `index.html`, drop its
-  icon in `assets/`, and update the link. Use `badge live` for App Store apps,
-  `badge soon` for ones coming soon (page only, no store button yet),
-  `badge web` for web-only apps.
-- The three.js background builds its flying icons from every card's `.icon` image,
-  so a new card's icon shows up there automatically.
-- Language defaults to the visitor's browser language and can be toggled top-right;
+- Design (2026-11): light "paper" layout (#FAFAF7 / ink #111 / red accent #FF383C) with dark slanted
+  section bands (01 Outline, 02 Latest, 03 Apps, 04 Web, 05 Contact), DM Mono labels and a three.js
+  key visual (app icons drifting along swaying strands; the latest release stays in color).
+- Adding a new app: copy a `<article class="card ..." data-status="...">` block in `index.html`
+  (`live` = App Store, `soon` = coming soon, `web` = browser), drop its icon in `assets/`.
+  Card numbers (No.xx) and the counts in the hero / Outline are plain text — update them too.
+- The NEW release (Latest section + red banner bottom-right) is Mercury; change `#latest-card` and `#release`.
+- The three.js key visual builds its icons from every card's `.icon` image automatically.
+- Language defaults to the visitor's browser language and can be toggled top-right (JA / EN);
   the choice is remembered via `localStorage`.
-- Color theme: one of 7 themes (`mist`, `sage`, `slate` light; `midnight`, `forest`,
-  `plum`, `cocoa` dark) is picked at random on each visit — never the same twice in a row.
-  The round button top-right re-rolls it. Themes are CSS variables on `html[data-theme]`;
-  the three.js background reads `--bg`, `--accent` and `--teal` from them.
+- Previous designs: `archive/v2/` (3D card version), `archive/` (classic).

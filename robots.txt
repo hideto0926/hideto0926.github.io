@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hideto0926.github.io/hpTop/sitemap.xml
+Sitemap: https://hideto0926.github.io/sitemap.xml
