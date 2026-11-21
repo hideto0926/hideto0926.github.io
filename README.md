@@ -22,7 +22,7 @@ Listed in card order.
 | 夜話 / Night Tales | https://hideto0926.github.io/kaidan/ | — (coming soon) |
 | GeoInfoView   | https://hideto0926.github.io/GeoInfoView/    | — (coming soon) |
 | pairPics      | https://hideto0926.github.io/parePics/       | https://apps.apple.com/jp/app/pairpics/id6814495545 |
-| アクスタ箱 / Acsta Box | https://hideto0926.github.io/acstaBox/ | — (coming soon) |
+| アクスタ箱 / Acsta Box | https://hideto0926.github.io/acsta/ | — (coming soon) |
 | Handover Photos (旧 NullFace) | https://hideto0926.github.io/nullFace/ | — (coming soon) |
 | あとから旅日記 | https://hideto0926.github.io/atokaraDiary/   | https://apps.apple.com/jp/app/%E3%81%82%E3%81%A8%E3%81%8B%E3%82%89%E6%97%85%E6%97%A5%E8%A8%98/id6813947299 |
 | Mercury       | https://hideto0926.github.io/mercuryGame/    | https://apps.apple.com/jp/app/mercury-%E5%82%BE%E3%81%91%E3%81%A6%E9%81%8B%E3%81%B6%E6%B0%B4%E9%8A%80%E8%BF%B7%E8%B7%AF/id6800380855 |
@@ -36,7 +36,7 @@ Listed in card order.
 | POLACAM       | https://hideto0926.github.io/PolaCamera/     | https://apps.apple.com/jp/app/polacamera/id6790100189 |
 | LoveTypeViewer| https://hideto0926.github.io/LoveTypeViewer/ | https://apps.apple.com/jp/app/lovetypeviewer/id6789917188 |
 | Magic Album   | https://hideto0926.github.io/MagicAlbum/     | — (coming soon) |
-| instaFolder   | https://hideto0926.github.io/instaFolder/    | https://apps.apple.com/jp/app/instafolder/id6787540013 |
+| instaFolder   | https://hideto0926.github.io/InstaFolder/    | https://apps.apple.com/jp/app/instafolder/id6787540013 |
 | Rain Cam      | https://hideto0926.github.io/RainDropCam/    | https://apps.apple.com/jp/app/rain-drop-cam/id6785505204 |
 | superMosaic   | https://hideto0926.github.io/superMosaic/    | https://apps.apple.com/jp/app/supermosaic/id6778454220 |
 | BeatShuffle   | https://hideto0926.github.io/BeatShuffle/    | https://apps.apple.com/jp/app/beatshuffle/id6778877123 |
