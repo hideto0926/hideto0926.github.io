@@ -15,6 +15,7 @@ Listed in card order.
 
 | App | Page (GitHub Pages) | App Store |
 |-----|---------------------|-----------|
+| ハヤトの顔ルーレット | https://hideto0926.github.io/aiDarts/ | — (coming soon) |
 | GPS高度補正 / GPS Altitude Fix | https://hideto0926.github.io/gpsAltitude/ | — (coming soon) |
 | 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | — (coming soon) |
 | Darkroom Lab  | https://hideto0926.github.io/genzo/          | — (coming soon) |
