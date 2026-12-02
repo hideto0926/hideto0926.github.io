@@ -37,7 +37,7 @@ Listed in card order.
 | 好きぴエール   | https://hideto0926.github.io/cheerNotice/    | https://apps.apple.com/jp/app/%E5%A5%BD%E3%81%8D%E3%81%B4%E3%82%A8%E3%83%BC%E3%83%AB/id6791305109 |
 | POLACAM       | https://hideto0926.github.io/PolaCamera/     | https://apps.apple.com/jp/app/polacamera/id6790100189 |
 | LoveTypeViewer| https://hideto0926.github.io/LoveTypeViewer/ | https://apps.apple.com/jp/app/lovetypeviewer/id6789917188 |
-| Magic Album   | https://hideto0926.github.io/MagicAlbum/     | — (coming soon) |
+| Magic Album   | https://hideto0926.github.io/MagicAlbum/     | https://apps.apple.com/jp/app/magic-album-%E5%8B%95%E3%81%8F%E3%82%B9%E3%83%86%E3%83%83%E3%82%AB%E3%83%BC/id6788888177 |
 | instaFolder   | https://hideto0926.github.io/InstaFolder/    | https://apps.apple.com/jp/app/instafolder/id6787540013 |
 | Rain Cam      | https://hideto0926.github.io/RainDropCam/    | https://apps.apple.com/jp/app/rain-drop-cam/id6785505204 |
 | superMosaic   | https://hideto0926.github.io/superMosaic/    | https://apps.apple.com/jp/app/supermosaic/id6778454220 |
