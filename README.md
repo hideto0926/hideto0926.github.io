@@ -64,7 +64,7 @@ Source pages live in each app's own repo.
 - Adding a new app: copy a `<article class="card ..." data-status="...">` block in `index.html`
   (`live` = App Store, `soon` = coming soon, `web` = browser), drop its icon in `assets/`.
   Card numbers (No.xx) and the counts in the hero / Outline are plain text — update them too.
-- The NEW release (Latest section + red banner bottom-right) is Mercury; change `#latest-card` and `#release`.
+- The NEW release (Latest section + red banner bottom-right) is Darkroom Lab; change `#latest-card` and `#release`.
 - The three.js key visual builds its icons from every card's `.icon` image automatically.
 - Language defaults to the visitor's browser language and can be toggled top-right (JA / EN);
   the choice is remembered via `localStorage`.
