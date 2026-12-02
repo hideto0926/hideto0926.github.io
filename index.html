@@ -271,9 +271,7 @@
   .tagnew{align-self:flex-start; border:1px solid var(--alert); color:var(--alert); font-family:var(--mono); font-size:11px; letter-spacing:.1em; padding:2px 10px;}
   .latest h3{margin:18px 0 0; font-family:var(--jp); font-weight:700; font-size:clamp(22px,2.4vw,30px); line-height:1.45;}
   .latest p{margin:14px 0 0; color:var(--ink-2); font-weight:300;}
-  .latest .go{margin-top:auto; padding-top:26px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line);}
-  .latest .go .ar{font-size:20px; transition:transform .4s var(--ease);}
-  .latest:hover .go .ar{transform:translateX(6px);}
+  .latest .go{margin-top:auto; padding-top:26px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; border-top:1px solid var(--line);}
 
   /* ---------- 03 Apps / 04 Web ---------- */
   .filters{display:flex; overflow-x:auto; flex-wrap:wrap; gap:0; margin:-12px 0 28px; border:1px solid var(--line); width:max-content; max-width:100%; background:var(--white);}
@@ -552,19 +550,22 @@
       <span class="band-line" aria-hidden="true"></span>
     </div>
   </div>
-    <a class="latest reveal" id="latest-card" href="https://apps.apple.com/jp/app/darkroom-lab/id6818210018">
-      <div class="visual">
+    <div class="latest reveal" id="latest-card">
+      <a class="visual" href="https://hideto0926.github.io/genzo/" tabindex="-1" aria-hidden="true">
         <span class="mono">Release / App Store</span>
         <img src="assets/darkroomlab.png" alt="Darkroom Lab" />
         <span class="mono r">No.05 — Darkroom Lab</span>
-      </div>
+      </a>
       <div class="txt">
         <span class="tagnew">NEW</span>
         <h3>Darkroom Lab</h3>
         <p><span class="lang-ja">「Darkroom Lab」が App Store でリリースされました。撮った写真をネガにして、印画紙に焼き、赤いセーフライトの下で現像・定着。フィルム写真の暗室を、iPhone で体験できます。</span><span class="lang-en">“Darkroom Lab” is out now on the App Store. Turn your photos into negatives, expose them onto paper, then develop and fix them under a red safelight — a film darkroom on your iPhone.</span></p>
-        <div class="go"><span class="mono">App Store</span><span class="ar" aria-hidden="true">→</span></div>
+        <div class="go">
+          <span class="lang-ja"><a class="btn btn-solid" href="https://hideto0926.github.io/genzo/">紹介サイトを見る<span class="ar" aria-hidden="true">→</span></a></span><span class="lang-en"><a class="btn btn-solid" href="https://hideto0926.github.io/genzo/en/">Visit the site<span class="ar" aria-hidden="true">→</span></a></span>
+          <a class="btn btn-line" href="https://apps.apple.com/jp/app/darkroom-lab/id6818210018">App Store<span class="ar" aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </a>
+    </div>
   </section>
 
   <section class="sec wrap" aria-labelledby="apps">
