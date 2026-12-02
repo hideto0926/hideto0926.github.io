@@ -19,7 +19,7 @@ Listed in card order.
 | ハヤトの顔ルーレット | https://hideto0926.github.io/aiDarts/ | https://apps.apple.com/jp/app/%E3%83%8F%E3%83%A4%E3%83%88%E3%81%AE%E9%A1%94%E3%83%AB%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88/id6840587231 |
 | GPS高度補正 / GPS Altitude Fix | https://hideto0926.github.io/gpsAltitude/ | — (coming soon) |
 | 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | — (coming soon) |
-| Darkroom Lab  | https://hideto0926.github.io/genzo/          | — (coming soon) |
+| Darkroom Lab  | https://hideto0926.github.io/genzo/          | https://apps.apple.com/jp/app/darkroom-lab/id6818210018 |
 | KOZU 構図カメラ | https://hideto0926.github.io/compose/ | — (coming soon) |
 | 夜話 / Night Tales | https://hideto0926.github.io/kaidan/ | — (coming soon) |
 | GeoInfoView   | https://hideto0926.github.io/GeoInfoView/    | — (coming soon) |
