@@ -15,7 +15,7 @@ Listed in card order.
 
 | App | Page (GitHub Pages) | App Store |
 |-----|---------------------|-----------|
-| iMoneyFlow（アイマネーフロー） | https://hideto0926.github.io/iMoneyFlow/ | — (coming soon) |
+| iMoneyFlow（アイマネーフロー） | https://hideto0926.github.io/iMoneyFlow/ | https://apps.apple.com/jp/app/imoneyflow-2%E3%82%BF%E3%83%83%E3%83%81%E5%AE%B6%E8%A8%88%E7%B0%BF/id6841201409 |
 | ハヤトの顔ルーレット | https://hideto0926.github.io/aiDarts/ | https://apps.apple.com/jp/app/%E3%83%8F%E3%83%A4%E3%83%88%E3%81%AE%E9%A1%94%E3%83%AB%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88/id6840587231 |
 | GPS高度補正 / GPS Altitude Fix | https://hideto0926.github.io/gpsAltitude/ | — (coming soon) |
 | 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | — (coming soon) |
