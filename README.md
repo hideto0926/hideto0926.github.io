@@ -22,7 +22,7 @@ Listed in card order.
 | Darkroom Lab  | https://hideto0926.github.io/genzo/          | https://apps.apple.com/jp/app/darkroom-lab/id6818210018 |
 | KOZU 構図カメラ | https://hideto0926.github.io/compose/ | — (coming soon) |
 | 夜話 / Night Tales | https://hideto0926.github.io/kaidan/ | — (coming soon) |
-| GeoInfoView   | https://hideto0926.github.io/GeoInfoView/    | — (coming soon) |
+| GeoInfoView   | https://hideto0926.github.io/GeoInfoView/    | https://apps.apple.com/jp/app/geoinfoviewer/id6816153361 |
 | pairPics      | https://hideto0926.github.io/parePics/       | https://apps.apple.com/jp/app/pairpics/id6814495545 |
 | アクスタ箱 / Acsta Box | https://hideto0926.github.io/acsta/ | https://apps.apple.com/jp/app/%E3%82%A2%E3%82%AF%E3%82%B9%E3%82%BF%E7%AE%B1-3d%E3%81%AE%E6%8E%A8%E3%81%97%E6%A3%9A%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B/id6818875337 |
 | Handover Photos (旧 NullFace) | https://hideto0926.github.io/nullFace/ | — (coming soon) |
