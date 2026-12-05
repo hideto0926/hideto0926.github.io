@@ -18,7 +18,7 @@ Listed in card order.
 | iMoneyFlow（アイマネーフロー） | https://hideto0926.github.io/iMoneyFlow/ | https://apps.apple.com/jp/app/imoneyflow-2%E3%82%BF%E3%83%83%E3%83%81%E5%AE%B6%E8%A8%88%E7%B0%BF/id6841201409 |
 | ハヤトの顔ルーレット | https://hideto0926.github.io/aiDarts/ | https://apps.apple.com/jp/app/%E3%83%8F%E3%83%A4%E3%83%88%E3%81%AE%E9%A1%94%E3%83%AB%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88/id6840587231 |
 | GPS高度補正 / GPS Altitude Fix | https://hideto0926.github.io/gpsAltitude/ | — (coming soon) |
-| 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | — (coming soon) |
+| 双璧 / duoWall | https://hideto0926.github.io/duoWall/ | https://apps.apple.com/jp/app/%E5%8F%8C%E7%92%A7-%E5%A3%81%E7%B4%99%E5%88%87%E3%82%8A%E5%8F%96%E3%82%8A%E3%82%AC%E3%82%A4%E3%83%89/id6835498181 |
 | Darkroom Lab  | https://hideto0926.github.io/genzo/          | https://apps.apple.com/jp/app/darkroom-lab/id6818210018 |
 | KOZU 構図カメラ | https://hideto0926.github.io/compose/ | — (coming soon) |
 | 夜話 / Night Tales | https://hideto0926.github.io/kaidan/ | — (coming soon) |
