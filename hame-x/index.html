@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAME-X — 画面録画を、立体的なアプリ紹介動画に。</title>
+<meta name="description" content="iPhoneとiPhone Duoの画面録画を3Dモデルにはめ込む動画編集アプリ、HAME-X。7種類の背景と光で演出し、SNS向けの縦・横動画を端末上で作成できます。">
+<meta name="theme-color" content="#f7f8fa">
+<meta property="og:title" content="HAME-X | hideto Apps">
+<meta property="og:description" content="画面録画から、アプリの魅力が伝わる3D動画を。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://hideto0926.github.io/hame-x/">
+<meta property="og:url" content="https://hideto0926.github.io/hame-x/">
+<meta property="og:image" content="https://hideto0926.github.io/hame-x/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/icon.png" width="38" height="38" alt="">HAME-X</a>
+<nav><a href="#demo" data-en="Demo">デモ</a><a href="#how" data-en="How it works">使い方</a><a href="#faq" data-en="FAQ">よくある質問</a></nav>
+<div class="links"><button id="lang" aria-label="Switch to English">EN</button><a href="https://hideto0926.github.io/">hideto / Apps ↗</a></div>
+</div></header>
+<main>
+<div class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><i></i> iOS 26+ &nbsp; / &nbsp; <span data-en="Coming soon">近日公開</span></div>
+<h1>HAME<span>-X</span></h1>
+<h2 data-en="Turn screen recordings into 3D app demos.">画面録画を、<br>立体的な紹介動画に。</h2>
+<p data-en="Record an app in action. HAME-X puts your footage on a 3D model of your iPhone or iPhone Duo and brings your hand movements back to life.">いつもの操作を録画するだけ。iPhoneやiPhone Duoの3Dモデルに映像をはめ込み、手元の傾きまで動画に再現します。</p>
+<a href="#how" class="cta"><span data-en="See how it works">使い方を見る</span><span>↓</span></a>
+</div>
+<section id="demo" aria-label="HAME-X demo">
+<div class="stage" id="stage">
+<img class="back" id="back" src="assets/forest.jpg" alt="" fetchpriority="high">
+<div class="hud"><span>✦ &nbsp; LIVE DEMO</span><button id="reset" data-en="↺ Reset view">↺ 正面に戻す</button></div>
+<div id="device" class="device">
+<div class="panel left"><div class="display"></div></div>
+<div class="panel right"><div class="display"></div></div>
+</div>
+<div class="hint" data-en="Drag to rotate · Simulated preview">ドラッグで回転 ・ 仕上がりイメージ</div>
+</div>
+<div class="desk">
+<div class="row"><div class="switch"><button aria-pressed="true" id="duo">iPhone Duo</button><button aria-pressed="false" id="phone">iPhone</button></div>
+<label for="tilt" data-en="Tilt">傾き</label><input id="tilt" type="range" min="-52" max="52" value="-17"></div>
+<div class="row"><strong data-en="Background">背景</strong><span id="current" aria-live="polite">森</span><div id="swatches"></div></div>
+</div>
+</section>
+</div>
+<section class="wrap specs">
+<div><b>7</b><span data-en="Scenes">背景テーマ</span></div>
+<div><b>1–6</b><span data-en="Lights">光源の数</span></div>
+<div><b>2</b><span data-en="Device finishes">本体カラー</span></div>
+<div><b>1080p</b><span>MP4 / 30 fps</span></div>
+</section>
+<section id="how" class="wrap block">
+<div class="tag">01 &nbsp; / &nbsp; HOW IT WORKS</div>
+<h2 data-en="From recording to sharing.">録画からシェアまで。</h2>
+<div class="steps">
+<article><div class="art record"><div class="red"></div></div>
+<h3><em>01</em><span data-en="Record your screen">操作を録画</span></h3>
+<p data-en="Tap the red button in HAME-X. Choose HAME-X, start the broadcast, and use the app you want to show. Stop from the red system indicator.">赤いボタンを押して「HAME-X」を選び、「ブロードキャストを開始」。紹介するアプリを操作して、画面上部の赤い表示から停止します。</p></article>
+<article><div class="art trim"><div><img loading="lazy" src="assets/forest.jpg" alt=""><img loading="lazy" src="assets/sunrise.jpg" alt=""><img loading="lazy" src="assets/space.jpg" alt=""><img loading="lazy" src="assets/aurora.jpg" alt=""></div></div>
+<h3><em>02</em><span data-en="Pick your best moments">必要な場面を選択</span></h3>
+<p data-en="Open a recording in your library. Drag the yellow handles to keep just the part you want. The original stays intact.">録画ライブラリから動画を選択。黄色のハンドルで開始と終了を決めます。編集しても元の録画は残ります。</p></article>
+<article><div class="art compose"><div>16:9</div><div>9:16</div></div>
+<h3><em>03</em><span data-en="Style and share">仕上げて共有</span></h3>
+<p data-en="Pause and drag to set the angle. Choose a scene, lighting and aspect ratio. Save to Photos, then share your video.">「3Dはめ込みへ」を押し、一時停止して端末をドラッグ。背景、光源、動画の縦横を整えて「写真に保存」から共有できます。</p></article>
+</div>
+</section>
+<section class="feature"><div class="wrap detail">
+<div><div class="tag">02 &nbsp; / &nbsp; IN MOTION</div>
+<h2 data-en="Give your demo a human touch.">手の動きも、<br>演出のひとつに。</h2>
+<p data-en="With recorded motion data, the model tilts as you did. Turn it off for a steady walkthrough, or add a gentle camera movement.">録画時の傾きデータがあれば、手の動きに合わせて3Dモデルも傾きます。操作をじっくり見せるなら向きを固定。ゆっくりカメラを動かす演出も選べます。</p>
+</div><div class="motion" aria-hidden="true"><div></div><span>iPhone Duo</span></div>
+</div></section>
+<section id="faq" class="wrap block faq">
+<div><div class="tag">03 &nbsp; / &nbsp; FAQ</div><h2 data-en="Good to know.">よくある質問</h2></div>
+<div>
+<details open><summary data-en="How far can I fold iPhone Duo?">Duoはどこまで閉じられますか？</summary>
+<p data-en="Keep the opening angle above 90° while recording. Closing halfway or more stops screen recording. When hinge data is unavailable, such as when another app is full screen, HAME-X estimates the open or closed state from the display size.">全開から90度以上閉じると画面収録が停止します。録画中は90度より大きく開いてください。ほかのアプリだけを表示しているときなど、角度を取得できない区間は画面サイズから開閉状態を推定します。</p></details>
+<details><summary data-en="Which device will appear in my video?">どの端末が動画に表示されますか？</summary>
+<p data-en="New recordings use their source device to choose an iPhone or iPhone Duo model. Both are stylized, not exact replicas of every generation. Older recordings are identified by their proportions.">録画した機種に応じて通常のiPhoneかiPhone Duoのモデルを使います。世代ごとの形状を厳密に再現するものではありません。機種情報のない録画は映像の縦横比から判定します。</p></details>
+<details><summary data-en="Does the video include sound?">音声は入りますか？</summary><p data-en="Exports are silent MP4 videos. Choose 1920 × 1080 landscape or 1080 × 1920 portrait at 30 fps.">音声は入りません。横1920 × 1080、縦1080 × 1920のMP4動画を30fpsで書き出せます。</p></details>
+<details><summary data-en="Where are my recordings processed?">録画データはどこで処理されますか？</summary><p data-en="Recording and editing run on your device, without an account. Check for notifications and personal information before sharing.">録画から編集、書き出しまで端末上で処理します。アカウント登録は不要です。共有前に通知や個人情報の映り込みをご確認ください。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap bar"><a class="brand" href="#top"><img src="assets/icon.png" width="32" height="32" alt="">HAME-X</a><a href="https://hideto0926.github.io/" data-en="More apps by hideto ↗">開発者のアプリ一覧 ↗</a><a href="#top" aria-label="Top">↑</a></div></footer>
+</body></html>
