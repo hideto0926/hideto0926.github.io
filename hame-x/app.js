@@ -24,7 +24,7 @@ themes.forEach(([name],i)=>{
 function setLanguage(en) {
   lang = en ? 2 : 1;
   document.documentElement.lang = en ? 'en' : 'ja';
-  document.title = en ? 'HAME-X — Turn screen recordings into 3D demos' : 'HAME-X — 画面録画を、立体的なアプリ紹介動画に。';
+  document.title = en ? '画面収録pro — Turn screen recordings into 3D demos' : '画面収録pro — 画面録画を、立体的なアプリ紹介動画に。';
   for(const [el,ja] of words) el.innerHTML = en ? el.dataset.en : ja;
   $('lang').textContent = en ? 'JA' : 'EN';
   $('lang').setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
