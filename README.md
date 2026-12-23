@@ -16,7 +16,7 @@ Listed in card order.
 | App | Page (GitHub Pages) | App Store |
 |-----|---------------------|-----------|
 | 画面収録pro | https://hideto0926.github.io/hame-x/ | — (coming soon) |
-| とびだすどうぶつ絵本 / Pop-up Animal Books | https://hideto0926.github.io/popupBook/ | — (coming soon) |
+| とびだすどうぶつ絵本 / Pop-up Animal Books | https://hideto0926.github.io/popupBook/ | https://apps.apple.com/jp/app/id6844844696 |
 | 背景ズーム / BackZoom | https://hideto0926.github.io/backzoom/ | — (coming soon) |
 | FaceMission | https://hideto0926.github.io/FaceMission/ | — (coming soon) |
 | フェイスパイロット / FacePilot | https://hideto0926.github.io/facePilot/ | — (coming soon) |
