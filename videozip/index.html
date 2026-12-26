@@ -50,16 +50,16 @@ footer{padding:32px 0;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;c
 <p style="margin:14px 0 20px"><a style="text-decoration:underline" href="https://support.apple.com/ja-jp/116944"><span lang="ja">設定 → カメラ → フォーマット ↗</span><span lang="en">Settings → Camera → Formats ↗</span></a></p>
 <div class="choices">
 <button aria-pressed="true">HEVC → AV1 <small><span lang="ja">高効率の動画をMacで</span><span lang="en">High Efficiency · Mac</span></small></button>
-<button aria-pressed="false">AVC → HEVC <small><span lang="ja">昔の動画をiPhoneで</span><span lang="en">Older clips · iPhone</span></small></button>
+<button aria-pressed="false">AVC → HEVC <small><span lang="ja">昔の動画をHEVCに</span><span lang="en">Older clips · HEVC</span></small></button>
 <button aria-pressed="false">AVC → AV1 <small><span lang="ja">昔の動画をMacで</span><span lang="en">Older clips · Mac</span></small></button>
 </div></div>
 <div class="graph" aria-live="polite">
-<div class="key">8 SEC / 720p / 30 FPS</div>
+<div class="key">FFMPEG TEST / 8 SEC / 720p</div>
 <output></output><p id="delta"></p><br>
 <div class="row"><span><span lang="ja">元の動画</span><span lang="en">Original</span> · <b id="source"></b></span><b id="before"></b></div><div class="bar"><i></i></div>
 <div class="row"><span><span lang="ja">変換後</span><span lang="en">Copy</span> · <b id="target"></b></span><b id="after"></b></div><div class="bar"><i id="fill"></i></div>
 <p id="explain"></p>
-<details><summary><span lang="ja">測定方法と注意点</span><span lang="en">How we measured</span></summary><p><span lang="ja">同じ8秒の合成映像をMac上のFFmpegで変換した実測例です。音声なし。元はx264／x265（CRF 18）、変換後はx265（CRF 23）またはSVT-AV1（CRF 28）。画質は統一していません。アプリでの圧縮結果は映像や機器によって変わります。元動画を残す間は空き容量は増えません。</span><span lang="en">We transcoded the same eight-second synthetic clip without sound on a Mac using FFmpeg. Sources used x264 or x265 at CRF 18. Outputs used x265 at CRF 23 or SVT-AV1 at CRF 28. Quality was not matched. In-app results vary by video and device. Keeping both files uses more space.</span></p></details>
+<details><summary><span lang="ja">測定方法と注意点</span><span lang="en">How we measured</span></summary><p><span lang="ja">同じ8秒の合成映像をMac上のFFmpegで変換した実測例です。音声なし。元はx264／x265（CRF 18）、変換後はx265（CRF 23）またはSVT-AV1（CRF 35）。元のAVC動画との画質の近さを示すVMAFは、HEVCで97.08、AV1で97.01でした。HEVCからAV1の例は96.98です。アプリでの圧縮結果は映像や機器によって変わります。元動画を残す間は空き容量は増えません。</span><span lang="en">We transcoded the same eight-second synthetic clip without sound on a Mac using FFmpeg. Sources used x264 or x265 at CRF 18. Outputs used x265 at CRF 23 or SVT-AV1 at CRF 35. Against the AVC source, VMAF scores were 97.08 for HEVC and 97.01 for AV1. The HEVC to AV1 example scored 96.98 against its own source. In-app results vary by video and device. Keeping both files uses more space.</span></p></details>
 </div></section><section id="how"><div class="key">02 / Workflow</div><h2><span lang="ja">消す前に、<em>見比べる。</em></span><span lang="en">Compare <em>before you delete.</em></span></h2>
 <div class="steps">
 <article><b>01</b><h3><span lang="ja">大きい動画から探す</span><span lang="en">Find the biggest videos</span></h3><p><span lang="ja">端末にある動画を容量順や撮影日順で表示。すでにAV1の動画や、クラウドにしかない動画は飛ばします。</span><span lang="en">Sort local videos by size or date. We skip AV1 videos and those stored only in the cloud.</span></p></article>
@@ -87,9 +87,9 @@ if(!reduced.matches){
  document.querySelectorAll('#demo,article,.price').forEach(n=>observer.observe(n));
 }
 const cases=[
-['HEVC','AV1',5477251,3976551,'すでに圧縮されたHEVCでも、この例ではさらに小さくなりました。AV1保存には対応するMac環境が必要です。','Even this HEVC clip got smaller. Saving in AV1 requires a compatible Mac setup.'],
+['HEVC','AV1',5477251,2459182,'すでに圧縮されたHEVCでも、この例ではさらに小さくなりました。AV1保存には対応するMac環境が必要です。','Even this HEVC clip got smaller. Saving in AV1 requires a compatible Mac setup.'],
 ['AVC','HEVC',4778032,3535553,'iPhone版の保存形式はHEVC。古い動画や「互換性優先」で撮った動画に試せます。','The iPhone app saves in HEVC. Try it on older clips or videos shot in Most Compatible mode.'],
-['AVC','AV1',4778032,4109461,'この例ではHEVCに変換した方が小さくなりました。動画と設定によって結果は変わります。','In this test, HEVC made a smaller copy. Results vary with the clip and settings.']
+['AVC','AV1',4778032,2582847,'同じAVC動画で画質の指標を近づけると、HEVCは3.54 MB、AV1は2.58 MBになりました。','At similar quality scores, the same AVC clip produced 3.54 MB in HEVC and 2.58 MB in AV1.']
 ];
 const choices=[...document.querySelectorAll('.choices button')];
 const mb=n=>(n/1e6).toFixed(2)+' MB';
