@@ -447,7 +447,8 @@ html{scroll-padding-bottom:var(--dock-height)}
 body{padding-bottom:var(--dock-height)}
 #release{bottom:calc(var(--dock-height) + 10px)}
 #app-dock{position:fixed;z-index:43;inset:auto 0 0;display:flex;align-items:center;background:rgba(15,15,17,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px #ffffff29,0 -6px 28px #0002;padding-bottom:env(safe-area-inset-bottom,0px)}
-#app-dock .lane{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+#app-dock .lane{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;overflow-x:hidden;flex:1;min-width:0;scrollbar-width:none;mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+#app-dock .moving a{cursor:grabbing}
 #app-dock .lane::-webkit-scrollbar{display:none}
 #app-dock .belt{display:flex;width:max-content}
 #app-dock a{display:block;padding:10px 8px;flex:none;outline-offset:-5px}
@@ -1759,13 +1760,14 @@ init();
    }
  }
  repeat();
- let span=0,pos=0,hover=false,touch=false,hold=0,last=0;
+ let span=0,pos=0;
  function resize(){
    span=belt.children[originals.length].offsetLeft-originals[0].offsetLeft;
    if(span>0)while(belt.offsetWidth<lane.clientWidth+span)repeat();
    pos=lane.scrollLeft;
  }
  resize();window.addEventListener('resize',resize);
+ let drag=null,velocity=0,blockClick=false,hold=0,last=0;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
  let paused=media.matches;
  function label(){
@@ -1773,19 +1775,54 @@ init();
    btn.title=paused?'再生 / Play':'一時停止 / Pause';
    btn.setAttribute('aria-label',btn.title);
  }
- label();btn.onclick=()=>{paused=!paused;label()};
- media.onchange=()=>{paused=media.matches;label()};
- lane.onpointerenter=e=>{hover=e.pointerType==='mouse'};
- lane.onpointerleave=()=>{hover=false};
- lane.onpointerdown=()=>{touch=true};
- function release(){if(touch){touch=false;hold=performance.now()+1800}}
+ label();btn.onclick=()=>{paused=!paused;velocity=0;label()};
+ media.onchange=()=>{paused=media.matches;velocity=0;label()};
+ function shift(dx){
+   if(!span)return;
+   pos=((pos+dx)%span+span)%span;
+   lane.scrollLeft=pos;
+ }
+ lane.ondragstart=()=>false;
+ lane.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   blockClick=false;velocity=0;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,moved:false};
+ });
+ window.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=drag.x-e.clientX;
+   if(!drag.moved){
+     if(Math.abs(dx)<5)return;
+     if(Math.abs(e.clientY-drag.y)>Math.abs(dx)){drag=null;return}
+     lane.setPointerCapture(e.pointerId);
+     drag.moved=blockClick=true;
+     lane.classList.add('moving');
+   }
+   const dt=Math.max(5,e.timeStamp-drag.time);
+   velocity=Math.max(-2,Math.min(2,velocity*.35+.65*dx/dt));
+   shift(dx);drag.x=e.clientX;drag.time=e.timeStamp;
+ });
+ function release(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   if(e.type==='pointercancel'||e.timeStamp-drag.time>100||paused||media.matches)velocity=0;
+   hold=performance.now()+240;drag=null;
+   lane.classList.remove('moving');
+ }
  window.addEventListener('pointerup',release);
  window.addEventListener('pointercancel',release);
- lane.addEventListener('scroll',()=>{if(Math.abs(lane.scrollLeft-pos)>1){pos=lane.scrollLeft;hold=performance.now()+1800}},{passive:true});
+ lane.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopPropagation()}},true);
+ lane.addEventListener('wheel',e=>{
+   const dx=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
+   if(!dx||(!e.shiftKey&&Math.abs(dx)<Math.abs(e.deltaY)))return;
+   e.preventDefault();velocity=0;shift(dx);hold=performance.now()+450;
+ },{passive:false});
+ lane.addEventListener('focusin',()=>{if(lane.querySelector(':focus-visible'))pos=lane.scrollLeft});
  function move(t){
-   const elapsed=Math.min(60,t-last);last=t;
-   if(span&&!paused&&!hover&&!touch&&t>hold&&!lane.matches(':focus-within')){
-     pos=(pos+elapsed*.027)%span;lane.scrollLeft=pos;
+   const dt=Math.min(50,t-last);last=t;
+   if(!drag&&!paused&&!lane.querySelector(':focus-visible')){
+     const target=t<hold?0:.027;
+     velocity+=(target-velocity)*(1-Math.exp(-dt/320));
+     shift(velocity*dt);
    }
    requestAnimationFrame(move);
  }

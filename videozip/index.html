@@ -32,6 +32,7 @@ input{display:block;width:100%;margin:20px 0;cursor:ew-resize;accent-color:#ff40
 footer{padding:32px 0;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 @media(max-width:760px){header{height:72px}nav a{display:none}.hero,#demo,.price,.steps{grid-template-columns:1fr;gap:34px}.hero{padding:48px 0 68px;min-height:auto}.art{width:min(72vw,345px);margin:10px auto}.copy p{font-size:16px}h1{font-size:clamp(36px,9.7vw,66px);margin:21px 0}h1:lang(en){font-size:11vw}.cta{margin-top:22px;padding:12px 22px}section:not(.hero){padding:62px 0}.steps{margin-top:28px}.logo{font-size:18px}.logo img{width:34px}.ring+.ring{width:114%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+#demo{gap:5%}.choices{display:grid;gap:8px}.choices button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 15px;font-weight:750;border:1px solid #ffffff38;border-radius:12px}.choices small{letter-spacing:0;text-transform:none;font:500 13px system-ui}.choices button[aria-pressed=true]{background:#ff4955;color:#12080b;border-color:transparent}.graph details{margin-top:15px;font-size:14px}.graph summary{cursor:pointer}.graph #delta,.graph #explain{font-size:16px}.graph output{font-size:clamp(50px,6vw,85px)}@media(max-width:760px){#demo{gap:18px}.choices button{font-size:14px;padding:10px}.choices small{font-size:11px}.graph .bar{margin-bottom:14px}}
 </style></head>
 <body id="top">
 <header><a class="logo" href="#top"><img src="icon.png" alt=""><span lang="ja">動画すっきり</span><span lang="en">Video Zip</span></a><nav><a href="#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a><a href="#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a><button id="language"><span lang="ja">English</span><span lang="en">日本語</span></button></nav></header>
@@ -44,14 +45,22 @@ footer{padding:32px 0;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;c
 <div class="art" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="float"><img src="icon.png" alt=""></div></div>
 </section>
 <section id="demo">
-<div><div class="key">01 / Demo</div><h2><span lang="ja">たとえば、<br>1 GBの動画なら。</span><span lang="en">Take a 1 GB video.</span></h2><output for="rate">400 MB</output><p><span lang="ja">元動画を削除した場合の節約量の例です。</span><span lang="en">Example savings after removing the original.</span></p></div>
-<div class="graph"><div class="row"><span lang="ja">元の動画</span><span lang="en">Original</span><b>1,000 MB</b></div><div class="bar"><i></i></div>
-<div class="row"><span lang="ja">保存した動画</span><span lang="en">Smaller copy</span><b id="after">600 MB</b></div><div class="bar"><i id="fill"></i></div>
-<label class="row" for="rate"><span lang="ja">小さくする割合を試す</span><span lang="en">Try a size reduction</span><b id="percent">40%</b></label>
-<input id="rate" type="range" min="5" max="75" value="40" step="1">
-<p><span lang="ja">スライダーを動かしてみてください。これは計算例です。実際に減る容量は動画によって異なります。</span><span lang="en">Drag to explore an example. Actual savings depend on your video.</span></p></div>
-</section>
-<section id="how"><div class="key">02 / Workflow</div><h2><span lang="ja">消す前に、<em>見比べる。</em></span><span lang="en">Compare <em>before you delete.</em></span></h2>
+<div><div class="key">01 / Demo</div><h2><span lang="ja">どのくらい<br>小さくなる？</span><span lang="en">How much smaller?</span></h2>
+<p><span lang="ja">昔のiPhoneでよく使われたのはAVC（H.264）。iOS 11以降の対応機種では、標準的な「高効率」で撮るとHEVC（H.265）、「互換性優先」ではAVCになります。</span><span lang="en">Older iPhones typically recorded AVC (H.264). Since iOS 11, supported iPhones use HEVC (H.265) in High Efficiency mode and AVC in Most Compatible mode.</span></p>
+<p style="margin:14px 0 20px"><a style="text-decoration:underline" href="https://support.apple.com/ja-jp/116944"><span lang="ja">設定 → カメラ → フォーマット ↗</span><span lang="en">Settings → Camera → Formats ↗</span></a></p>
+<div class="choices">
+<button aria-pressed="true">HEVC → AV1 <small><span lang="ja">高効率の動画をMacで</span><span lang="en">High Efficiency · Mac</span></small></button>
+<button aria-pressed="false">AVC → HEVC <small><span lang="ja">昔の動画をiPhoneで</span><span lang="en">Older clips · iPhone</span></small></button>
+<button aria-pressed="false">AVC → AV1 <small><span lang="ja">昔の動画をMacで</span><span lang="en">Older clips · Mac</span></small></button>
+</div></div>
+<div class="graph" aria-live="polite">
+<div class="key">8 SEC / 720p / 30 FPS</div>
+<output></output><p id="delta"></p><br>
+<div class="row"><span><span lang="ja">元の動画</span><span lang="en">Original</span> · <b id="source"></b></span><b id="before"></b></div><div class="bar"><i></i></div>
+<div class="row"><span><span lang="ja">変換後</span><span lang="en">Copy</span> · <b id="target"></b></span><b id="after"></b></div><div class="bar"><i id="fill"></i></div>
+<p id="explain"></p>
+<details><summary><span lang="ja">測定方法と注意点</span><span lang="en">How we measured</span></summary><p><span lang="ja">同じ8秒の合成映像をMac上のFFmpegで変換した実測例です。音声なし。元はx264／x265（CRF 18）、変換後はx265（CRF 23）またはSVT-AV1（CRF 28）。画質は統一していません。アプリでの圧縮結果は映像や機器によって変わります。元動画を残す間は空き容量は増えません。</span><span lang="en">We transcoded the same eight-second synthetic clip without sound on a Mac using FFmpeg. Sources used x264 or x265 at CRF 18. Outputs used x265 at CRF 23 or SVT-AV1 at CRF 28. Quality was not matched. In-app results vary by video and device. Keeping both files uses more space.</span></p></details>
+</div></section><section id="how"><div class="key">02 / Workflow</div><h2><span lang="ja">消す前に、<em>見比べる。</em></span><span lang="en">Compare <em>before you delete.</em></span></h2>
 <div class="steps">
 <article><b>01</b><h3><span lang="ja">大きい動画から探す</span><span lang="en">Find the biggest videos</span></h3><p><span lang="ja">端末にある動画を容量順や撮影日順で表示。すでにAV1の動画や、クラウドにしかない動画は飛ばします。</span><span lang="en">Sort local videos by size or date. We skip AV1 videos and those stored only in the cloud.</span></p></article>
 <article><b>02</b><h3><span lang="ja">電源につないで保存</span><span lang="en">Plug in and compress</span></h3><p><span lang="ja">元動画を残したまま、端末内で圧縮します。残量20%未満、低電力モード、高温のときは処理を止めます。</span><span lang="en">Compression runs on your device and keeps the original. It stops below 20% battery, in Low Power Mode or when your device gets too hot.</span></p></article>
@@ -77,9 +86,31 @@ if(!reduced.matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{transform:'translateY(32px)',opacity:0},{transform:'none',opacity:1}],{duration:680,easing:'ease-out'});observer.unobserve(e.target)}}));
  document.querySelectorAll('#demo,article,.price').forEach(n=>observer.observe(n));
 }
-el('rate').oninput=e=>{
- let n=Number(e.target.value);
- el('percent').textContent=n+'%';el('after').textContent=(1000-n*10)+' MB';
- el('fill').style.width=(100-n)+'%';document.querySelector('output').textContent=n*10+' MB';
-};
-</script></body></html>
+const cases=[
+['HEVC','AV1',5477251,3976551,'すでに圧縮されたHEVCでも、この例ではさらに小さくなりました。AV1保存には対応するMac環境が必要です。','Even this HEVC clip got smaller. Saving in AV1 requires a compatible Mac setup.'],
+['AVC','HEVC',4778032,3535553,'iPhone版の保存形式はHEVC。古い動画や「互換性優先」で撮った動画に試せます。','The iPhone app saves in HEVC. Try it on older clips or videos shot in Most Compatible mode.'],
+['AVC','AV1',4778032,4109461,'この例ではHEVCに変換した方が小さくなりました。動画と設定によって結果は変わります。','In this test, HEVC made a smaller copy. Results vary with the clip and settings.']
+];
+const choices=[...document.querySelectorAll('.choices button')];
+const mb=n=>(n/1e6).toFixed(2)+' MB';
+let selected=0;
+function demo(i){
+ selected=i;
+ const [src,dst,a,b,ja,en]=cases[i],jp=root.lang==='ja';
+ choices.forEach((button,k)=>button.setAttribute('aria-pressed',k===i));
+ const out=document.querySelector('output');
+ out.textContent='−'+Math.round(100*(1-b/a))+'%';
+ el('source').textContent=src;el('target').textContent=dst;
+ el('before').textContent=mb(a);el('after').textContent=mb(b);
+ el('delta').textContent=jp?mb(a-b)+' 小さくなりました':mb(a-b)+' smaller';
+ el('explain').textContent=jp?ja:en;
+ el('fill').style.width=b/a*100+'%';
+ if(!reduced.matches){
+ el('fill').animate([{width:'100%'},{width:b/a*100+'%'}],{duration:600,easing:'ease-out'});
+ out.animate([{transform:'translateY(8px)',opacity:.4},{transform:'none',opacity:1}],{duration:330});
+ }
+ document.querySelector('#demo a').href='https://support.apple.com/'+(jp?'ja-jp':'en-us')+'/116944';
+}
+choices.forEach((button,i)=>button.onclick=()=>demo(i));
+el('language').addEventListener('click',()=>demo(selected));
+demo(0);</script></body></html>
