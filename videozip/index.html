@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動画すっきり | Video Zip</title>
+<meta name="description" content="動画を小さくして、撮影日は元のまま。Compare smaller video copies before deleting originals on iPhone, iPad and Mac.">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--red:#ff434d;--line:#ffffff29;--muted:#bdbbc2;background:#0c0b0e;color:#faf6ef;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Hiragino Sans",sans-serif}
+body,h1,h2,h3,p{margin:0}a,button{color:inherit;text-decoration:none;font:inherit}button{background:none;border:0;cursor:pointer}button:hover,a:hover{color:var(--red)}:focus-visible{outline:3px solid #fdb645;outline-offset:5px}
+html:lang(ja) [lang=en],html:lang(en) [lang=ja]{display:none}main{overflow:hidden}header,section,footer{width:min(1150px,89%);margin:auto}header,footer,nav,.logo,.row,.key{display:flex;align-items:center;justify-content:space-between}
+header{height:90px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{font-size:21px;font-weight:780;gap:12px;letter-spacing:-.04em}.logo img{width:40px;border-radius:24%}nav{gap:32px;font-size:14px;font-weight:600}#language{border:1px solid #ffffff50;border-radius:32px;padding:6px 17px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;min-height:min(820px,85svh);padding:9vh 0;position:relative}.copy{position:relative;z-index:1;animation:rise .8s both}
+.key,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.key{justify-content:flex-start;gap:12px}.key:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 18px red}
+h1,h2{font-weight:780;letter-spacing:-.046em;line-height:1.15;text-wrap:balance}h1{font-size:clamp(44px,6vw,84px);margin:32px 0 25px}h1:lang(en){font-size:clamp(44px,6.5vw,94px);line-height:.99}em{font-style:normal;color:var(--red)}p{color:var(--muted);text-wrap:pretty}.copy p{font-size:clamp(16px,1.45vw,20px);max-width:28em;line-height:1.9}
+.cta{display:inline-flex;gap:35px;align-items:center;background:#fff8f0;color:#131115;border-radius:60px;font-weight:750;padding:15px 26px;margin-top:32px;transition:.3s}.cta:hover{transform:translateY(-4px);background:var(--red);color:white}.cta b{font-size:22px;line-height:1}
+.art{position:relative;display:grid;place-items:center;aspect-ratio:1;perspective:1000px;isolation:isolate}
+.art:before{content:"";position:absolute;inset:-50%;background:radial-gradient(closest-side,#ed142456,transparent);z-index:-2}
+.ring{width:107%;aspect-ratio:1;position:absolute;border:1px solid #ff666640;border-radius:50%;animation:spin 24s linear infinite}
+.ring:before,.ring:after{content:"";position:absolute;top:50%;width:9px;height:9px;margin:-5px;background:#ff6268;border-radius:50%;box-shadow:0 0 20px red}.ring:after{right:0}
+.ring+ .ring{width:122%;animation-duration:38s;animation-direction:reverse;border-style:dashed;opacity:.5}
+.float{width:68%;animation:float 5s ease-in-out infinite}.float img{display:block;width:100%;border-radius:22.5%;box-shadow:0 2px #ef2637,0 5px #d51b29,0 9px #a30a19,0 13px #710c19,0 36px 50px #0009;transform:rotateX(var(--x,10deg)) rotateY(var(--y,-12deg)) rotateZ(10deg);transition:transform .35s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-16px) rotate(-4deg)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+section:not(.hero){padding:100px 0;border-top:1px solid var(--line)}h2{font-size:clamp(32px,4.3vw,62px);margin:20px 0}h3{font-size:clamp(20px,2vw,27px);letter-spacing:-.04em;line-height:1.4;margin:20px 0 12px}
+#demo,.price{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}output{display:block;font-weight:800;font-size:clamp(54px,7.5vw,112px);letter-spacing:-.06em;line-height:1.2;color:var(--red);font-variant-numeric:tabular-nums}
+.graph{padding:clamp(20px,3vw,44px);background:linear-gradient(135deg,#252329,#151417);border:1px solid var(--line);border-radius:30px;box-shadow:0 20px 70px #0006}
+.row{font-weight:650}.bar{height:20px;background:#ffffff14;border-radius:8px;margin:10px 0 25px;overflow:hidden}.bar i{display:block;background:#eee9e3;width:100%;height:100%;border-radius:inherit}.bar #fill{background:linear-gradient(90deg,#b70727,#ff5056);width:60%;transition:width .18s}
+input{display:block;width:100%;margin:20px 0;cursor:ew-resize;accent-color:#ff404d;height:32px}
+.graph p{font-size:13px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:54px}.steps article{border-top:1px solid var(--line);padding-top:28px}article b{font:600 28px ui-monospace,monospace;color:var(--red)}.price p{margin-top:12px}.price strong{color:#fff}.price h3{margin:0}
+footer{padding:32px 0;border-top:1px solid var(--line);gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media(max-width:760px){header{height:72px}nav a{display:none}.hero,#demo,.price,.steps{grid-template-columns:1fr;gap:34px}.hero{padding:48px 0 68px;min-height:auto}.art{width:min(72vw,345px);margin:10px auto}.copy p{font-size:16px}h1{font-size:clamp(36px,9.7vw,66px);margin:21px 0}h1:lang(en){font-size:11vw}.cta{margin-top:22px;padding:12px 22px}section:not(.hero){padding:62px 0}.steps{margin-top:28px}.logo{font-size:18px}.logo img{width:34px}.ring+.ring{width:114%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style></head>
+<body id="top">
+<header><a class="logo" href="#top"><img src="icon.png" alt=""><span lang="ja">動画すっきり</span><span lang="en">Video Zip</span></a><nav><a href="#how"><span lang="ja">使い方</span><span lang="en">How it works</span></a><a href="#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a><button id="language"><span lang="ja">English</span><span lang="en">日本語</span></button></nav></header>
+<main>
+<section class="hero">
+<div class="copy"><div class="key">iPhone &nbsp; / &nbsp; iPad &nbsp; / &nbsp; Mac</div>
+<h1><span lang="ja">動画を小さく。<br><em>次の思い出に<br>空きを。</em></span><span lang="en">Smaller videos.<br><em>More room for<br>what’s next.</em></span></h1>
+<p><span lang="ja">撮影日はそのままに、軽いコピーを保存。<br>画質を左右で見比べて、残す動画を選べます。</span><span lang="en">Keep the date you filmed it. Save a smaller copy, play both side by side and choose what to keep.</span></p>
+<a class="cta" href="#demo"><span lang="ja">どれくらい空く？</span><span lang="en">Try the savings demo</span><b>↓</b></a></div>
+<div class="art" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="float"><img src="icon.png" alt=""></div></div>
+</section>
+<section id="demo">
+<div><div class="key">01 / Demo</div><h2><span lang="ja">たとえば、<br>1 GBの動画なら。</span><span lang="en">Take a 1 GB video.</span></h2><output for="rate">400 MB</output><p><span lang="ja">元動画を削除した場合の節約量の例です。</span><span lang="en">Example savings after removing the original.</span></p></div>
+<div class="graph"><div class="row"><span lang="ja">元の動画</span><span lang="en">Original</span><b>1,000 MB</b></div><div class="bar"><i></i></div>
+<div class="row"><span lang="ja">保存した動画</span><span lang="en">Smaller copy</span><b id="after">600 MB</b></div><div class="bar"><i id="fill"></i></div>
+<label class="row" for="rate"><span lang="ja">小さくする割合を試す</span><span lang="en">Try a size reduction</span><b id="percent">40%</b></label>
+<input id="rate" type="range" min="5" max="75" value="40" step="1">
+<p><span lang="ja">スライダーを動かしてみてください。これは計算例です。実際に減る容量は動画によって異なります。</span><span lang="en">Drag to explore an example. Actual savings depend on your video.</span></p></div>
+</section>
+<section id="how"><div class="key">02 / Workflow</div><h2><span lang="ja">消す前に、<em>見比べる。</em></span><span lang="en">Compare <em>before you delete.</em></span></h2>
+<div class="steps">
+<article><b>01</b><h3><span lang="ja">大きい動画から探す</span><span lang="en">Find the biggest videos</span></h3><p><span lang="ja">端末にある動画を容量順や撮影日順で表示。すでにAV1の動画や、クラウドにしかない動画は飛ばします。</span><span lang="en">Sort local videos by size or date. We skip AV1 videos and those stored only in the cloud.</span></p></article>
+<article><b>02</b><h3><span lang="ja">電源につないで保存</span><span lang="en">Plug in and compress</span></h3><p><span lang="ja">元動画を残したまま、端末内で圧縮します。残量20%未満、低電力モード、高温のときは処理を止めます。</span><span lang="en">Compression runs on your device and keeps the original. It stops below 20% battery, in Low Power Mode or when your device gets too hot.</span></p></article>
+<article><b>03</b><h3><span lang="ja">納得してから選ぶ</span><span lang="en">Keep what looks right</span></h3><p><span lang="ja">保存後に撮影日を照合。左右で画質を見比べて、元動画を残すか決められます。3本確認すると一括処理も使えます。</span><span lang="en">We check the saved date. Compare the two videos before deciding whether to remove the original. Review three to unlock batch mode.</span></p></article>
+</div></section>
+<section class="price" id="price"><div><div class="key">03 / Pricing</div><h2><span lang="ja">最初の<em>5本</em>は無料。</span><span lang="en">First <em>5 videos</em> free.</span></h2><p><span lang="ja">保存と確認ができた動画だけを数えます。</span><span lang="en">Only saved and verified copies count.</span></p></div>
+<div><h3><span lang="ja">その後も、買い切りで何本でも。</span><span lang="en">Buy once for unlimited videos.</span></h3><p><span lang="ja">日本での予定価格は300円。iPhoneとiPadでは、広告を1回見て2本ずつ使うこともできます。Macは買い切りのみです。</span><span lang="en">The planned price in Japan is ¥300. On iPhone and iPad, you can also watch one ad for two more videos. Mac offers purchase only after the trial.</span></p>
+<p><strong><span lang="ja">リリース準備中</span><span lang="en">Coming soon</span></strong> · iOS 18+ / iPadOS 18+ / macOS 15+</p></div></section>
+</main>
+<footer><span>© Video Zip</span><a href="#top"><span lang="ja">トップへ</span><span lang="en">Back to top</span> ↑</a></footer>
+<script>
+const root=document.documentElement, el=id=>document.getElementById(id), art=document.querySelector('.art');
+function language(code){
+ root.lang=code==='ja'?'ja':'en';
+ document.title=root.lang==='ja'?'動画すっきり｜動画を小さく、撮影日はそのまま':'Video Zip — Smaller videos, more room';
+}
+language(new URLSearchParams(location.search).get('lang') || (navigator.language.startsWith('ja')?'ja':'en'));
+el('language').onclick=()=>{language(root.lang==='ja'?'en':'ja');try{history.replaceState(null,'','?lang='+root.lang+location.hash)}catch{}};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(!reduced.matches){
+ art.onpointermove=e=>{const r=art.getBoundingClientRect();art.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*30+'deg');art.style.setProperty('--x',(.5-(e.clientY-r.top)/r.height)*30+'deg')};
+ art.onpointerleave=()=>art.removeAttribute('style');
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{transform:'translateY(32px)',opacity:0},{transform:'none',opacity:1}],{duration:680,easing:'ease-out'});observer.unobserve(e.target)}}));
+ document.querySelectorAll('#demo,article,.price').forEach(n=>observer.observe(n));
+}
+el('rate').oninput=e=>{
+ let n=Number(e.target.value);
+ el('percent').textContent=n+'%';el('after').textContent=(1000-n*10)+' MB';
+ el('fill').style.width=(100-n)+'%';document.querySelector('output').textContent=n*10+' MB';
+};
+</script></body></html>
