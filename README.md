@@ -18,7 +18,7 @@ Listed in card order.
 | 画面収録pro | https://hideto0926.github.io/hame-x/ | — (coming soon) |
 | とびだすどうぶつ絵本 / Pop-up Animal Books | https://hideto0926.github.io/popupBook/ | https://apps.apple.com/jp/app/id6844844696 |
 | 背景ズーム / BackZoom | https://hideto0926.github.io/backzoom/ | — (coming soon) |
-| FaceMission | https://hideto0926.github.io/FaceMission/ | — (coming soon) |
+| FaceMission | https://hideto0926.github.io/FaceMission/ | https://apps.apple.com/jp/app/facemission-%E9%A1%94%E3%81%A8%E6%8C%87%E3%81%A7%E9%80%B2%E3%82%80%E3%82%B9%E3%83%91%E3%82%A4/id6843811595 |
 | フェイスパイロット / FacePilot | https://hideto0926.github.io/facePilot/ | — (coming soon) |
 | iMoneyFlow（アイマネーフロー） | https://hideto0926.github.io/iMoneyFlow/ | https://apps.apple.com/jp/app/imoneyflow-2%E3%82%BF%E3%83%83%E3%83%81%E5%AE%B6%E8%A8%88%E7%B0%BF/id6841201409 |
 | ハヤトの顔ルーレット | https://hideto0926.github.io/aiDarts/ | https://apps.apple.com/jp/app/%E3%83%8F%E3%83%A4%E3%83%88%E3%81%AE%E9%A1%94%E3%83%AB%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88/id6840587231 |
