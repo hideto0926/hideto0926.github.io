@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c1021">
+<title>ColorDots · お試し版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#f6f8ff;background:radial-gradient(ellipse at 20% 0,#1e284b,transparent 70%),#090d1b;font:600 15px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(94vw,460px);padding: max(12px,env(safe-area-inset-top)) 5px max(14px,env(safe-area-inset-bottom));text-align:center;user-select:none}
+header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:14px}h1{font-size:26px;letter-spacing:-1.3px;margin:0;font-weight:900}
+small{font-size:10px;letter-spacing:1px;color:#c9d4ff}header small{margin-right:auto;background:#ffffff10;padding:5px 9px;border-radius:12px}
+button{font:inherit;color:inherit;border:0;border-radius:30px;background:#ffffff10;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation}
+button:active{transform:scale(.94)}button:focus-visible{outline:2px solid white}
+header button{font-size:22px}section{padding:0 4%}section div{min-width:64px}
+b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+#grid{overflow:hidden;margin:16px auto;position:relative;width:min(100%,max(240px,calc((100svh - 275px)*.8333)));aspect-ratio:5/6;touch-action:none;background:linear-gradient(145deg,#ffffff0d,#ffffff06);border-radius:30px;box-shadow:inset 0 0 0 1px #ffffff15}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ball{position:absolute;width:20%;height:16.666667%;padding:0;min-width:0;min-height:0;background:none;display:grid;place-items:center;touch-action:none}
+.ball span{width:65%;aspect-ratio:1;border-radius:50%;background:linear-gradient(148deg,#ffffff4d,transparent 45%,#0002),var(--c);box-shadow:0 4px 20px -6px var(--c),inset 0 0 0 1px #ffffff4a;display:grid;place-items:center;color:#08112799;font-size:clamp(11px,3vw,15px);transition:transform .14s}
+.ball.on span{outline:2px solid white;transform:scale(1.12);color:#121627}
+.ball.lit span{background:white;box-shadow:0 0 24px white;color:white}
+footer{padding:0 2px}#formula{display:flex;gap:7px;align-items:center;font-size:14px}
+i{width:18px;height:18px;border-radius:50%;display:inline-block;vertical-align:middle}
+#hint{font-size:14px;padding:0 16px}#message{font-size:clamp(12px,3.6vw,15px);margin:9px 0 0;color:#d7def6}
+dialog{width:min(90vw,360px);color:white;text-align:center;background:#19213b;border:1px solid #ffffff26;border-radius:24px;padding:24px;line-height:1.7}dialog::backdrop{background:#05081ad9}dialog button{background:#ebefff;color:#11162c;margin:4px;padding:0 18px}h2{margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><h1>ColorDots</h1><small>お試し版</small><button id="reset" aria-label="やり直す">↻</button><button id="help" aria-label="遊び方">?</button></header>
+<section><div><small>SCORE</small><b id="score">0</b></div><div><small>BEST</small><b id="best">0</b></div><div><small>残り手数</small><b id="moves">12</b></div></section>
+<div id="grid" aria-label="5列6行のボール"><svg viewBox="0 0 500 600"><polyline id="line" stroke="white" fill="none" stroke-width="11" stroke-linejoin="round"/></svg></div>
+<footer><div id="formula"></div><button id="hint">✧ ヒント</button></footer>
+<p id="message" aria-live="polite"></p>
+</main>
+<dialog id="panel"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), grid=$('grid'), panel=$('panel');
+const colors=['','#ff3358','#0be58f','#ffe139','#358cff','#ff40ed','#20e6ff','#fff'];
+const names=['','赤','緑','黄','青','マゼンタ','シアン','白'], marks=['','▲','■','◆','●','♥','⬢',''];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const random=()=>1<<Math.floor(Math.random()*3);
+let cells,score,moves,path=[],guide=[],best=0,active=null,last,busy=false;
+try{best=Number(localStorage.getItem('rgb7m4qBest'))||0}catch{}
+const balls=Array.from({length:30},(_,i)=>{
+ const b=document.createElement('button');
+ b.className='ball'; b.innerHTML='<span></span>';
+ b.style.left=i%5*20+'%'; b.style.top=Math.floor(i/5)*100/6+'%';
+ b.onclick=e=>{if(e.detail===0&&!busy&&active===null){visit(i);if(mix().groups)finish()}};
+ grid.append(b);return b
+});
+function start(){
+ balls.forEach(b=>b.getAnimations().forEach(a=>a.cancel()));
+ cells=Array.from({length:30},random);cells.splice(0,3,1,2,4);
+ score=0;moves=12;path=[];guide=[];render()
+}
+function mix(){
+ let mask=0,end=0,groups=0;
+ path.forEach((i,n)=>{mask|=cells[i];if(mask===7){groups++;end=n+1;mask=0}});
+ return {mask,end,groups,merge:path.length-end===2}
+}
+function near(i,j){return Math.abs(i%5-j%5)+Math.abs(Math.floor(i/5)-Math.floor(j/5))===1}
+function hint(){
+ let pair=[];
+ for(let i=0;i<30;i++)for(let j of [i+1,i+5,i-1,i-5]){
+  if(!cells[j]||!near(i,j)||(cells[i]&cells[j]))continue;
+  const m=cells[i]|cells[j];if(m===7)return [i,j];
+  for(let k of [j+1,j+5,j-1,j-5])if(cells[k]&&near(j,k)&&!(m&cells[k]))return [i,j,k];
+  pair=[i,j]
+ }
+ return pair
+}
+function render(){
+ const {mask,end,groups,merge}=mix(), route=guide.length?guide:path;
+ $('score').textContent=score;$('moves').textContent=moves;$('best').textContent=best;
+ $('line').setAttribute('points',route.map(i=>[i%5*100+50,Math.floor(i/5)*100+50].join(',')).join(' '));
+ balls.forEach((b,i)=>{
+  const h=merge&&i===path.at(-1)?mask:cells[i];
+  b.className='ball'+(route.includes(i)?' on':'')+(busy&&path.slice(0,end).includes(i)?' lit':'');
+  b.style.setProperty('--c',colors[h]);
+  b.firstChild.textContent=guide.includes(i)?guide.indexOf(i)+1:marks[h];
+  b.setAttribute('aria-label',names[h]+' '+(Math.floor(i/5)+1)+'行'+(i%5+1)+'列')
+ });
+ const dot=h=>'<i style="background:'+colors[h]+'"></i>';
+ $('formula').innerHTML=[1,2,4].filter(h=>!mask||(mask&h)).map(dot).join(' + ')+' → '+dot(mask||7)+names[mask||7];
+ $('message').textContent=guide.length?'数字の順に指でなぞろう':groups?'白 × '+groups+'　＋'+groups*groups*100+' 点':mask&&!(mask&(mask-1))?'上下左右の違う色へつなごう':mask?names[mask]+' に '+names[7^mask]+' を足すと白！':'上下左右になぞろう。2色で混ざり、3色で消える'
+}
+function visit(i){
+ if(i===path.at(-1))return;
+ if(i===path.at(-2))path.pop();
+ else if(!path.length||(!path.includes(i)&&near(path.at(-1),i)&&!(mix().mask&cells[i])))path.push(i);
+ else return;
+ guide=[];render()
+}
+function finish(){
+ if(busy)return;
+ if(path.length<2){path=[];render();return}
+ const {mask,end,groups,merge}=mix();
+ busy=true;render();
+ setTimeout(()=>{
+  const gone=new Set(path.slice(0,end));
+  if(merge){gone.add(path[end]);cells[path[end+1]]=mask}
+  const drop=[];
+  for(let x=0;x<5;x++){
+   let dest=x+25;
+   for(let i=dest;i>=0;i-=5)if(!gone.has(i)){cells[dest]=cells[i];drop[dest]=(dest-i)/5;dest-=5}
+   const count=Math.floor(dest/5)+1;
+   for(;dest>=0;dest-=5){cells[dest]=random();drop[dest]=count}
+  }
+  path=[];moves--;score+=groups*groups*100;best=Math.max(score,best);
+  try{localStorage.setItem('rgb7m4qBest',best)}catch{}
+  if(!hint().length)cells.splice(0,3,1,2,4);
+  busy=false;render();
+  if(moves&&!reduced.matches)drop.forEach((d,i)=>{if(d)balls[i].animate([{transform:'translateY(-'+Math.min(2,d)*100+'%)',opacity:.4},{transform:'translateY(0)',opacity:1}],{duration:300,easing:'cubic-bezier(.2,.8,.3,1.22)'})});
+  if(!moves)modal('フィニッシュ！',score+' 点','もう一度遊ぶ',start)
+ },reduced.matches?60:195)
+}
+function trace(e){
+ const r=grid.getBoundingClientRect(),u=r.width/5,x=(e.clientX-r.left)/u,y=(e.clientY-r.top)/u;
+ const [a,b]=last||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)*5));
+ for(let k=1;k<=n;k++){
+  const p=a+(x-a)*k/n,q=b+(y-b)*k/n;
+  if(p>=0&&q>=0&&p<5&&q<6&&Math.hypot(p%1-.5,q%1-.5)<.44)visit(Math.floor(q)*5+Math.floor(p))
+ }
+ last=[x,y]
+}
+grid.onpointerdown=e=>{
+ if(active!==null||busy||!moves||e.button!==0)return;
+ active=e.pointerId;grid.setPointerCapture(active);trace(e)
+};
+grid.onpointermove=e=>{if(active===e.pointerId)trace(e)};
+grid.onpointerup=e=>{if(active===e.pointerId){trace(e);active=last=null;finish()}};
+function cancel(){if(!busy){active=last=null;path=[];render()}}
+grid.onpointercancel=grid.onlostpointercapture=e=>{if(active===e.pointerId)cancel()};
+window.onblur=cancel;
+window.onkeydown=e=>{if(e.key==='Escape')cancel();if(e.key==='Enter'&&path.length>1&&!busy){e.preventDefault();finish()}};
+function modal(title,text,label,action){
+ if(busy||active!==null)return;
+ cancel();
+ panel.innerHTML='<h2>'+title+'</h2><p>'+text+'</p>'+(action&&moves?'<button id="back">続ける</button>':'')+'<button id="ok">'+label+'</button>';
+ if($('back'))$('back').onclick=()=>panel.close();
+ $('ok').onclick=()=>{panel.close();if(action)action()};
+ panel.oncancel=e=>{if(!moves)e.preventDefault()};
+ panel.showModal()
+}
+$('hint').onclick=()=>{if(!busy&&active===null){path=[];guide=hint();render()}};
+$('reset').onclick=()=>modal('やり直しますか？','今回の得点がリセットされます。','やり直す',start);
+$('help').onclick=()=>modal('光を混ぜよう','赤▲ ＋ 青● → マゼンタ♥<br>青● ＋ 緑■ → シアン⬢<br>緑■ ＋ 赤▲ → 黄◆<br><br>上下左右になぞり、2色で離すと混色が残ります。足りない1色を足すと白く光って100点。3色を一気につないでもOK！<br><br>前の球に戻ると取り消し。混色も消去も1手です。12手で最高点を目指そう。1手で白を2組作ると400点！','遊ぶ');
+start()
+</script>
+</html>
